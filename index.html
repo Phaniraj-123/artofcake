@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art Of Cake | Premium Custom Cakes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#87CEEB;
+    --secondary:#EAF8FF;
+    --dark:#1F2937;
+    --white:#fff;
+    --accent:#4DA6FF;
+    --shadow:0 15px 40px rgba(0,0,0,.1);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fff;
+    color:var(--dark);
+    overflow-x:hidden;
+}
+
+section{
+    padding:100px 8%;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+h1,h2,h3{
+    line-height:1.2;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 20px rgba(77,166,255,.3);
+}
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,.05);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:var(--accent);
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+.menu-btn{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:linear-gradient(135deg,#f0fbff,#ffffff);
+}
+
+.hero-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:60px;
+}
+
+.hero-text h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:1.1rem;
+    margin-bottom:30px;
+    line-height:1.8;
+}
+
+.hero-img img{
+    border-radius:30px;
+    box-shadow:var(--shadow);
+}
+
+/* ABOUT */
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:3rem;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.card{
+    background:#fff;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+/* CAKES */
+
+.cakes{
+    background:var(--secondary);
+}
+
+.cake-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.cake-card{
+    background:#fff;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.cake-card img{
+    height:250px;
+    object-fit:cover;
+}
+
+.cake-info{
+    padding:20px;
+}
+
+.price{
+    color:var(--accent);
+    font-weight:700;
+    font-size:22px;
+    margin:10px 0;
+}
+
+/* GALLERY */
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.gallery-grid img{
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:.4s;
+}
+
+.gallery-grid img:hover{
+    transform:scale(1.03);
+}
+
+/* WHY US */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.feature{
+    text-align:center;
+    padding:35px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.feature span{
+    font-size:45px;
+}
+
+/* FORMS */
+
+.forms{
+    background:linear-gradient(135deg,#f0fbff,#ffffff);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.form-box{
+    background:#fff;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+}
+
+.form-box h3{
+    margin-bottom:25px;
+}
+
+input,textarea,select{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0f172a;
+    color:#fff;
+    text-align:center;
+    padding:60px 20px;
+}
+
+footer h2{
+    margin-bottom:15px;
+}
+
+.contact{
+    margin-top:20px;
+    line-height:2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+.hero-content,
+.form-grid,
+.about-grid,
+.features{
+grid-template-columns:1fr 1fr;
+}
+
+.cake-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.gallery-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:768px){
+
+.menu-btn{
+display:block;
+}
+
+nav ul{
+position:absolute;
+top:80px;
+left:-100%;
+width:100%;
+background:#fff;
+flex-direction:column;
+padding:30px;
+transition:.4s;
+}
+
+nav ul.active{
+left:0;
+}
+
+.hero-content,
+.about-grid,
+.features,
+.form-grid,
+.cake-grid,
+.gallery-grid{
+grid-template-columns:1fr;
+}
+
+.hero-text h1{
+font-size:2.8rem;
+}
+
+section{
+padding:80px 6%;
+}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">Art Of Cake</div>
+
+<ul id="menu">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#cakes">Cakes</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#order">Order</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+</nav>
+</header>
+
+<!-- PAGE 1 -->
+<section class="hero" id="home">
+<div class="container hero-content">
+
+<div class="hero-text">
+<h1>Crafting Sweet Memories One Cake At A Time</h1>
+<p>
+Premium custom cakes, birthday cakes, wedding cakes,
+theme cakes and celebration desserts made fresh with love.
+Serving Bengaluru with artistic designs and unforgettable flavours.
+</p>
+
+<a href="#order" class="btn">Order Your Cake</a>
+</div>
+
+<div class="hero-img">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="">
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="about">
+<div class="container">
+
+<div class="section-title">
+<h2>About Art Of Cake</h2>
+</div>
+
+<div class="about-grid">
+
+<div class="card">
+<h3>🎂 Custom Designs</h3>
+<p>
+From elegant wedding cakes to superhero theme cakes,
+we create unique edible art tailored to every celebration.
+</p>
+</div>
+
+<div class="card">
+<h3>🍰 Fresh Ingredients</h3>
+<p>
+Every cake is baked fresh using premium ingredients,
+rich creams and high-quality chocolates.
+</p>
+</div>
+
+<div class="card">
+<h3>🚚 24x7 Orders</h3>
+<p>
+Special occasion? Last-minute celebration?
+We accept cake orders and provide timely delivery support.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="cakes" id="cakes">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Our Signature Cakes</h2>
+</div>
+
+<div class="cake-grid">
+
+<div class="cake-card">
+<img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e">
+<div class="cake-info">
+<h3>Chocolate Truffle</h3>
+<div class="price">₹899</div>
+<p>Rich chocolate sponge layered with premium ganache.</p>
+</div>
+</div>
+
+<div class="cake-card">
+<img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3">
+<div class="cake-info">
+<h3>Red Velvet Cake</h3>
+<div class="price">₹1099</div>
+<p>Soft red velvet sponge with cream cheese frosting.</p>
+</div>
+</div>
+
+<div class="cake-card">
+<img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636">
+<div class="cake-info">
+<h3>Fruit Celebration Cake</h3>
+<div class="price">₹999</div>
+<p>Fresh seasonal fruits and whipped cream perfection.</p>
+</div>
+</div>
+
+<div class="cake-card">
+<img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729">
+<div class="cake-info">
+<h3>Theme Designer Cake</h3>
+<div class="price">₹1499+</div>
+<p>Fully customized cakes for birthdays and events.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="gallery">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Our Cake Gallery</h2>
+</div>
+
+<div class="gallery-grid">
+
+<img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec">
+<img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d">
+<img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c">
+<img src="https://images.unsplash.com/photo-1571115764595-644a1f56a55c">
+<img src="https://images.unsplash.com/photo-1562440499-64c9a111f713">
+<img src="https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf">
+
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Why Customers Love Us</h2>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<span>⭐</span>
+<h3>Premium Quality</h3>
+<p>Freshly baked everyday.</p>
+</div>
+
+<div class="feature">
+<span>🎨</span>
+<h3>Creative Designs</h3>
+<p>Customized theme cakes.</p>
+</div>
+
+<div class="feature">
+<span>🚚</span>
+<h3>Timely Delivery</h3>
+<p>Safe and reliable service.</p>
+</div>
+
+<div class="feature">
+<span>❤️</span>
+<h3>Made With Love</h3>
+<p>Every cake crafted carefully.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="forms" id="order">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Order & Contact</h2>
+</div>
+
+<div class="form-grid">
+
+<div class="form-box">
+<h3>Place Cake Order</h3>
+
+<form>
+
+<input type="text" placeholder="Customer Name">
+
+<input type="tel" placeholder="Phone Number">
+
+<input type="date">
+
+<select>
+<option>Select Cake Type</option>
+<option>Chocolate Truffle</option>
+<option>Red Velvet</option>
+<option>Fruit Cake</option>
+<option>Designer Cake</option>
+</select>
+
+<input type="number" placeholder="Weight (KG)">
+
+<textarea placeholder="Customization Details"></textarea>
+
+<button class="btn">Submit Order</button>
+
+</form>
+
+</div>
+
+<div class="form-box" id="contact">
+
+<h3>Contact Us</h3>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Email Address">
+
+<input type="tel" placeholder="Phone Number">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button class="btn">Send Message</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>Art Of Cake</h2>
+
+<p>
+Beautiful cakes for birthdays, weddings, anniversaries,
+corporate events and every special moment.
+</p>
+
+<div class="contact">
+📍 1, 1st Main Rd, Vasantha Vallabha Nagar, Bengaluru<br>
+📞 +91 87225 25552<br>
+📧 orders@artofcake.in <br>
+made with ❤️ by Phaniraj
+</div>
+
+</footer>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>
